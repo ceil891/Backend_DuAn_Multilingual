@@ -1,0 +1,13 @@
+package vn.duan.user.entity;
+import jakarta.persistence.*; import java.time.Instant; import java.util.UUID; import org.springframework.data.annotation.*; import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+@MappedSuperclass @EntityListeners(AuditingEntityListener.class)
+public abstract class AuditedEntity {
+ @Id @GeneratedValue(strategy=GenerationType.UUID) private UUID id;
+ @CreatedDate @Column(nullable=false,updatable=false) private Instant createdAt;
+ @CreatedBy @Column(nullable=false,updatable=false) private UUID createdBy;
+ @LastModifiedDate @Column(nullable=false) private Instant updatedAt;
+ @LastModifiedBy @Column(nullable=false) private UUID updatedBy;
+ private Instant deletedAt; private UUID deletedBy;
+ public UUID getId(){return id;} public Instant getCreatedAt(){return createdAt;} public UUID getCreatedBy(){return createdBy;} public Instant getUpdatedAt(){return updatedAt;} public UUID getUpdatedBy(){return updatedBy;} public Instant getDeletedAt(){return deletedAt;} public UUID getDeletedBy(){return deletedBy;}
+ public boolean isDeleted(){return deletedAt!=null;} public void softDelete(UUID actor){deletedAt=Instant.now();deletedBy=actor;} public void restore(){deletedAt=null;deletedBy=null;}
+}

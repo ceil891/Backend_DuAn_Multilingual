@@ -1,0 +1,29 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven
+**/target/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ignore documentation by default; keep the canonical ERDs and current plan versioned.
+!docs/
+docs/*
+!docs/ENTITY_DESIGN_ALL_SERVICES.md
+!docs/USE_CASES_AND_ERD_MVP.md
+!docs/superpowers/
+docs/superpowers/*
+!docs/superpowers/plans/
+docs/superpowers/plans/*
+!docs/superpowers/plans/2026-12-18-standardize-service-er-models.md
