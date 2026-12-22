@@ -8,5 +8,5 @@ public class UserProfileService {
  @Transactional public UserProfile update(UUID id,UUID actor,UpdateProfileRequest req){UserProfile p=get(id);var before=audit.snapshot(p);p.update(req.displayName(),req.avatarUrl(),req.interfaceLanguage());p=profiles.save(p);audit.record(actor,"UPDATE","USER_PROFILE",p.getUserId(),before,audit.snapshot(p));return p;}
  @Transactional public UserProfile createIfMissing(UUID id,String displayName){return profiles.findByUserIdAndDeletedAtIsNull(id).orElseGet(()->profiles.save(new UserProfile(id,displayName)));}
  @Transactional public UserProfile changeStatus(UUID id,UUID actor,ProfileStatus status){UserProfile p=get(id);var before=audit.snapshot(p);p.setStatus(status);p=profiles.save(p);audit.record(actor,"STATUS_CHANGE","USER_PROFILE",p.getUserId(),before,audit.snapshot(p));return p;}
- org.springframework.data.domain.Page<UserProfile> list(org.springframework.data.domain.Pageable page){return profiles.findByDeletedAtIsNull(page);}
+ public org.springframework.data.domain.Page<UserProfile> list(org.springframework.data.domain.Pageable page){return profiles.findByDeletedAtIsNull(page);}
 }

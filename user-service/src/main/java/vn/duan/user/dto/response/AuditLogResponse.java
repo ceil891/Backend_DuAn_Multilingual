@@ -1,3 +1,35 @@
 package vn.duan.user.dto.response;
-import java.time.Instant; import java.util.UUID; import vn.duan.user.entity.AuditLog;
-public record AuditLogResponse(UUID id,UUID actorId,String action,String entityType,UUID entityId,String oldValue,String newValue,Instant createdAt){public static AuditLogResponse from(AuditLog a){return new AuditLogResponse(a.getId(),a.getActorId(),a.getAction(),a.getEntityType(),a.getEntityId(),a.getOldValue(),a.getNewValue(),a.getCreatedAt());}}
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.Instant;
+import java.util.UUID;
+import vn.duan.user.entity.AuditLog;
+
+@Schema(name = "AuditLogResponse", description = "Append-only audit event. Snapshot values are serialized JSON strings.")
+public record AuditLogResponse(
+        UUID id,
+        UUID actorId,
+        String action,
+        String entityType,
+        UUID entityId,
+        String oldValue,
+        String newValue,
+        String requestId,
+        String sourceService,
+        Instant createdAt
+) {
+    public static AuditLogResponse from(AuditLog auditLog) {
+        return new AuditLogResponse(
+                auditLog.getId(),
+                auditLog.getActorId(),
+                auditLog.getAction(),
+                auditLog.getEntityType(),
+                auditLog.getEntityId(),
+                auditLog.getOldValue(),
+                auditLog.getNewValue(),
+                auditLog.getRequestId(),
+                auditLog.getSourceService(),
+                auditLog.getCreatedAt()
+        );
+    }
+}
